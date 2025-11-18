@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.sarlavhasi }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        h1 a {
+            color: white;
+            text-decoration: none;
+        }
+
+        h1 a:hover {
+            color: #ddd; 
+            text-decoration: underline;
+        }
+        .post-content {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .post-content h1 {
+            margin-top: 0;
+        }
+        .post-meta {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .post-image {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+        }
+        .post-text {
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        .comments-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .comment {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .comment:last-child {
+            border-bottom: none;
+        }
+        .comment-author {
+            font-weight: bold;
+            color: #333;
+        }
+        .comment-date {
+            color: #666;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+        .comment-text {
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+        .comment-form {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-family: Arial, sans-serif;
+        }
+        button {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+        .messages {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .messages.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .messages.warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .tags {
+            margin-top: 10px;
+        }
+        .tag {
+            display: inline-block;
+            background-color: #eee;
+            padding: 5px 10px;
+            margin-right: 5px;
+            border-radius: 3px;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="{% url 'asosiy_sahifa' %}">Django proekt</a></h1>
+            <nav>
+                <a href="{% url 'asosiy_sahifa' %}">Asosiy sahifa</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'post_qoshish' %}">Post qo'shish</a>
+                    <a href="{% url 'chiqish' %}">Chiqish ({{ user.username }})</a>
+                {% else %}
+                    <a href="{% url 'kirish' %}">Kirish</a>
+                    <a href="{% url 'royxatdan_otish' %}">Ro'yxatdan o'tish</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="messages {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="post-content">
+            <h1>{{ post.sarlavhasi }}</h1>
+            <div class="post-meta">
+                Muallif: {{ post.muallif.username }} | 
+                Sana: {{ post.yaratilgan_vaqti|date:"d.m.Y H:i" }} | 
+                Bo'lim: {{ post.bolimi.nomi }} |
+                Ko'rilgan: {{ post.korilgan_soni }}
+            </div>
+            
+            {% if post.rasm %}
+                <img src="{{ post.rasm.url }}" alt="{{ post.sarlavhasi }}" class="post-image">
+            {% endif %}
+            
+            <div class="post-text">{{ post.matni }}</div>
+            
+            {% if post.teglari.all %}
+                <div class="tags">
+                    <strong>Teglar:</strong>
+                    {% for teg in post.teglari.all %}
+                        <span class="tag">{{ teg.nomi }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="comments-section">
+            <h2>Izohlar ({{ izohlar.count }})</h2>
+            
+            {% for izoh in izohlar %}
+                <div class="comment">
+                    <span class="comment-author">{{ izoh.foydalanuvchi.username }}</span>
+                    <span class="comment-date">{{ izoh.yaratilgan_vaqti|date:"d.m.Y H:i" }}</span>
+                    <div class="comment-text">{{ izoh.matni }}</div>
+                </div>
+            {% empty %}
+                <p>Hali izohlar yo'q. Birinchi bo'lib izoh qoldiring!</p>
+            {% endfor %}
+
+            <div class="comment-form">
+                <h3>Izoh qoldirish</h3>
+                {% if user.is_authenticated %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            {{ forma.matni.label_tag }}
+                            {{ forma.matni }}
+                        </div>
+                        <button type="submit">Yuborish</button>
+                    </form>
+                {% else %}
+                    <p>Izoh qoldirish uchun <a href="{% url 'kirish' %}">tizimga kiring</a> yoki <a href="{% url 'royxatdan_otish' %}">ro'yxatdan o'ting</a>.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

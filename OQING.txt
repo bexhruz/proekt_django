@@ -1,0 +1,27 @@
+Proekt uchun virtual muhit yaratib bash da shularni ishlatish kk:
+
+------------------------------------
+pip install -r requirements.txt
+------------------------------------
+python3 manage.py makemigrations
+python3 manage.py migrate
+------------------------------------
+Superuser yaratish
+python3 manage.py createsuperuser
+------------------------------------
+------------------------------------
+python3 manage.py runserver
+------------------------------------
+`http://127.0.0.1:8000/` ga kirish
+Ro'yxatdan o'ting yoki tizimga kiring
+Post qo'shish uchun "Post qo'shish" tugmasini bosing
+Administrator paneli: `http://127.0.0.1:8000/admin/`
+Login: admin
+Parol: admin123
+------------------------------------
+Administrator
+- Postlarni tasdiqlash/rad etish
+- Bo'limlar va teglarni boshqarish
+- Foydalanuvchilarni boshqarish
+- Izohlarni ko'rish va boshqarish
+kabi ishlarni qila oldai.

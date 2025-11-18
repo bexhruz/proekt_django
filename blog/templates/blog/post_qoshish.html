@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post qo'shish</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        textarea,
+        select,
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+        textarea {
+            font-family: Arial, sans-serif;
+        }
+        button {
+            background-color: #333;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #555;
+        }
+        .checkbox-group {
+            margin: 10px 0;
+        }
+        .checkbox-group label {
+            display: inline;
+            font-weight: normal;
+            margin-left: 5px;
+        }
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 5px 0;
+            color: #d9534f;
+            font-size: 0.9em;
+        }
+        .info-message {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Blog Sayti</h1>
+            <nav>
+                <a href="{% url 'asosiy_sahifa' %}">Asosiy sahifa</a>
+                <a href="{% url 'post_qoshish' %}">Post qo'shish</a>
+                <a href="{% url 'chiqish' %}">Chiqish ({{ user.username }})</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h2>Yangi post qo'shish</h2>
+            
+            <div class="info-message">
+                Postingiz administrator tomonidan tasdiqlanganidan keyin barcha foydalanuvchilarga ko'rinadi.
+            </div>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    {{ forma.sarlavhasi.label_tag }}
+                    {{ forma.sarlavhasi }}
+                    {{ forma.sarlavhasi.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ forma.matni.label_tag }}
+                    {{ forma.matni }}
+                    {{ forma.matni.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ forma.rasm.label_tag }}
+                    {{ forma.rasm }}
+                    {{ forma.rasm.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ forma.bolimi.label_tag }}
+                    {{ forma.bolimi }}
+                    {{ forma.bolimi.errors }}
+                </div>
+
+                <div class="form-group">
+                    {{ forma.teglari.label_tag }}
+                    <div class="checkbox-group">
+                        {{ forma.teglari }}
+                    </div>
+                    {{ forma.teglari.errors }}
+                </div>
+
+                <button type="submit">Post qo'shish</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
